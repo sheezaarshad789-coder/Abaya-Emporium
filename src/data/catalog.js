@@ -61,7 +61,6 @@ export const CROSS_SELL = {
   'hijabs-stoles': ['hijab-magnets', 'soft-pastel-hijab-pins', 'saudi-niqabs', 'simple-niqabs'],
   'jilbabs-khimar': ['hijab-magnets', 'soft-pastel-hijab-pins', 'simple-niqabs'],
   niqabs: ['hijab-magnets', 'soft-pastel-hijab-pins'],
-  'irani-chadar': ['hijab-magnets', 'soft-pastel-hijab-pins'],
   'prayer-wear': ['ring-counters', 'manual-counters'],
   accessories: ['common-pins', 'hijab-magnets'],
 };
@@ -88,14 +87,6 @@ export const CATEGORIES = [
     ],
   },
   {
-    id: 'irani-chadar',
-    name: 'Irani Chadar',
-    sizeSystem: 'free',
-    subcategories: [
-      { id: 'traditional-modern-cuts', name: 'Traditional & Modern Cuts', sizeSystem: 'free' },
-    ],
-  },
-  {
     id: 'niqabs',
     name: 'Niqabs',
     sizeSystem: 'free',
@@ -110,7 +101,6 @@ export const CATEGORIES = [
     sizeSystem: 'free',
     subcategories: [
       { id: 'georgette', name: 'Georgette', sizeSystem: 'free' },
-      { id: 'chiffon', name: 'Chiffon', sizeSystem: 'free' },
       { id: 'lawn-cotton', name: 'Lawn/Cotton', sizeSystem: 'free' },
       { id: 'silk', name: 'Silk', sizeSystem: 'free' },
       { id: 'jersey', name: 'Jersey', sizeSystem: 'free' },

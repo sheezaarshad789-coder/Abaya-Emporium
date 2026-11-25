@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, ShoppingBag, X } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ChevronDown, Menu, Search, ShoppingBag, UserRound, X } from 'lucide-react';
 import { CATEGORIES, categoryPath } from '../data/catalog';
 import { useCart } from '../context/useCart';
 
 export default function Navbar() {
   const { totalItems, setDrawerOpen } = useCart();
   const location = useLocation();
+  const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openCategory, setOpenCategory] = useState(null);
+  const [searchText, setSearchText] = useState('');
 
   const params = new URLSearchParams(location.search);
   const activeCategory = params.get('category');
@@ -21,6 +23,23 @@ export default function Navbar() {
     }, 0);
     return () => window.clearTimeout(resetMenu);
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    setSearchText(params.get('q') || '');
+  }, [location.search]);
+
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const nextParams = new URLSearchParams(location.search);
+    const query = searchText.trim();
+    if (query) nextParams.set('q', query);
+    else nextParams.delete('q');
+
+    navigate(`/${nextParams.toString() ? `?${nextParams}` : ''}`);
+    window.setTimeout(() => {
+      document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  };
 
   return (
     <>
@@ -45,7 +64,7 @@ export default function Navbar() {
           </Link>
 
           <nav className={`nav-links ${mobileOpen ? 'open' : ''}`} aria-label="Primary Navigation">
-            {CATEGORIES.filter((category) => category.id !== 'irani-chadar').map((category) => {
+            {CATEGORIES.map((category) => {
               const isActive = activeCategory === category.id;
               const expanded = openCategory === category.id;
               return (
@@ -86,6 +105,19 @@ export default function Navbar() {
           </nav>
 
           <div className="nav-actions">
+            <form className="nav-search" role="search" onSubmit={submitSearch}>
+              <Search size={16} aria-hidden="true" />
+              <input
+                type="search"
+                value={searchText}
+                onChange={(event) => setSearchText(event.target.value)}
+                placeholder="Search"
+                aria-label="Search products"
+              />
+            </form>
+            <button type="button" className="icon-action account-action" aria-label="Account">
+              <UserRound size={18} />
+            </button>
             <button
               type="button"
               className="cart-btn"

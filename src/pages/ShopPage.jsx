@@ -1,32 +1,38 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, Heart } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import {
   CATEGORIES,
-  PRICE_RANGES,
   categoryPath,
-  collectFacets,
   filterProducts,
   getCategory,
   priceSummary,
-  sizeOptionsFor,
 } from '../data/catalog';
 import ProductCard from '../components/ProductCard';
 
-const HERO_MODEL_IMAGE =
-  'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1200&q=85';
+const HERO_MODEL_IMAGE = '/images/daily wear aba 1.jpg';
+
+const CATEGORY_TILES = [
+  { name: 'Dresses', subcategory: 'occasion-wear-abayas', image: '/images/occasion-abaya-blush-satin-cape.jpg' },
+  { name: 'Abayas', subcategory: 'daily-wear-abayas', image: '/images/daily wear aba 3.jpg' },
+  { name: 'Hijabs', subcategory: 'georgette', image: '/images/georgette-dusty-pink.jpg' },
+  { name: 'Niqabs', subcategory: 'saudi-niqabs', image: '/images/saudi-niqab-v-shape.jpg' },
+  { name: 'Accessories', subcategory: 'hijab-magnets', image: '/images/hijab-magnets-matte-pastel.jpg' },
+  { name: 'Prayer Wear', subcategory: 'one-piece-prayer-abayas', image: '/images/daily wear aba 12.jpg' },
+];
+
+const TESTIMONIALS = [
+  { quote: 'The quality is incredible and the styles are timeless. ABAYA EMPORIUM is my go-to for everything.', name: 'Sophia L.' },
+  { quote: 'Beautiful pieces, fast shipping, and amazing customer service. Highly recommend.', name: 'Jessica M.' },
+  { quote: 'I feel so confident in every piece. The fit and finishing are lovely.', name: 'Ava T.' },
+];
 
 export default function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(false);
 
   const category = searchParams.get('category') || 'all';
   const subcategory = searchParams.get('subcategory') || 'all';
-  const fabric = searchParams.get('fabric') || 'all';
-  const color = searchParams.get('color') || 'all';
-  const size = searchParams.get('size') || 'all';
-  const price = searchParams.get('price') || 'all';
   const query = searchParams.get('q') || '';
   const sort = searchParams.get('sort') || 'featured';
 
@@ -51,50 +57,11 @@ export default function ShopPage() {
     [PRODUCTS]
   );
 
-  const { fabrics, colors } = useMemo(() => collectFacets(PRODUCTS), [PRODUCTS]);
-  const sizeOptions = useMemo(
-    () => sizeOptionsFor(category, subcategory),
-    [category, subcategory]
-  );
-
   const activeCategory = category === 'all' ? null : getCategory(category);
-
-  const updateParam = (key, value) => {
-    const next = new URLSearchParams(searchParams);
-    if (!value || value === 'all' || value === 'featured') {
-      next.delete(key);
-    } else {
-      next.set(key, value);
-    }
-
-    if (key === 'category') {
-      next.delete('subcategory');
-      const allowed = sizeOptionsFor(value, null).map((option) => option.id);
-      if (next.get('size') && !allowed.includes(next.get('size'))) next.delete('size');
-    }
-
-    if (key === 'subcategory' && value && value !== 'all') {
-      const parent = CATEGORIES.find((item) =>
-        item.subcategories.some((sub) => sub.id === value)
-      );
-      if (parent) next.set('category', parent.id);
-      const allowed = sizeOptionsFor(parent?.id, value).map((option) => option.id);
-      if (next.get('size') && !allowed.includes(next.get('size'))) next.delete('size');
-    }
-
-    setSearchParams(next);
-  };
-
-  const resetFilters = () => setSearchParams({});
-
   const visibleProducts = useMemo(() => {
     const filtered = filterProducts(PRODUCTS, {
       category,
       subcategory,
-      fabric,
-      color,
-      size,
-      price,
       query,
     });
     return filtered.sort((a, b) => {
@@ -102,17 +69,7 @@ export default function ShopPage() {
       if (sort === 'price-desc') return priceSummary(b).min - priceSummary(a).min;
       return 0;
     });
-  }, [PRODUCTS, category, subcategory, fabric, color, size, price, query, sort]);
-
-  const filtersActive =
-    category !== 'all' ||
-    subcategory !== 'all' ||
-    fabric !== 'all' ||
-    color !== 'all' ||
-    size !== 'all' ||
-    price !== 'all' ||
-    query ||
-    sort !== 'featured';
+  }, [PRODUCTS, category, subcategory, query, sort]);
 
   const subcategoryGroups =
     activeCategory != null
@@ -161,120 +118,121 @@ export default function ShopPage() {
         </div>
       </section>
 
-      <section id="catalog" className="container">
-        <div className="filter-bar">
-          <div className="filter-primary">
-            <input
-              type="search"
-              placeholder="Search products..."
-              value={query}
-              onChange={(e) => updateParam('q', e.target.value)}
-              aria-label="Search products"
-            />
-
-            <select
-              value={category}
-              onChange={(e) => updateParam('category', e.target.value)}
-              aria-label="Filter by category"
-            >
-              <option value="all">All Categories</option>
-              {CATEGORIES.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={subcategory}
-              onChange={(e) => updateParam('subcategory', e.target.value)}
-              aria-label="Filter by subcategory"
-            >
-              <option value="all">All Subcategories</option>
-              {subcategoryGroups.map((item) => (
-                <optgroup key={item.id} label={item.name}>
-                  {item.subcategories.map((sub) => (
-                    <option key={sub.id} value={sub.id}>
-                      {sub.name}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-
-            <button
-              type="button"
-              className={`filter-toggle ${advancedFiltersOpen ? 'active' : ''}`}
-              onClick={() => setAdvancedFiltersOpen((open) => !open)}
-              aria-expanded={advancedFiltersOpen}
-            >
-              <SlidersHorizontal size={16} />
-              Filters
-            </button>
-
-            <select
-              className="sort-select"
-              value={sort}
-              onChange={(e) => updateParam('sort', e.target.value)}
-              aria-label="Sort products"
-            >
-              <option value="featured">Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-            </select>
-          </div>
-
-          {advancedFiltersOpen && (
-            <div className="filter-advanced">
-              <select
-                value={price}
-                onChange={(e) => updateParam('price', e.target.value)}
-                aria-label="Filter by price"
-              >
-                <option value="all">All Prices</option>
-                {PRICE_RANGES.map((range) => (
-                  <option key={range.id} value={range.id}>{range.label}</option>
-                ))}
-              </select>
-              <select
-                value={color}
-                onChange={(e) => updateParam('color', e.target.value)}
-                aria-label="Filter by color"
-              >
-                <option value="all">All Colors</option>
-                {colors.map((item) => (
-                  <option key={item} value={item}>{item}</option>
-                ))}
-              </select>
-              <select
-                value={fabric}
-                onChange={(e) => updateParam('fabric', e.target.value)}
-                aria-label="Filter by fabric"
-              >
-                <option value="all">All Fabrics</option>
-                {fabrics.map((item) => (
-                  <option key={item} value={item}>{item}</option>
-                ))}
-              </select>
-              <select
-                value={sizeOptions.some((option) => option.id === size) ? size : 'all'}
-                onChange={(e) => updateParam('size', e.target.value)}
-                aria-label="Filter by size"
-              >
-                <option value="all">All Sizes</option>
-                {sizeOptions.map((option) => (
-                  <option key={option.id} value={option.id}>{option.label}</option>
-                ))}
-              </select>
-              {filtersActive && (
-                <button type="button" className="filter-reset" onClick={resetFilters}>
-                  Clear all
-                </button>
-              )}
+      <section className="container category-showcase" aria-label="Shop by category">
+        {CATEGORY_TILES.map((item) => (
+          <Link
+            key={item.name}
+            to={categoryPath(
+              CATEGORIES.find((category) =>
+                category.subcategories.some((sub) => sub.id === item.subcategory)
+              )?.id,
+              item.subcategory
+            )}
+            className="category-tile"
+          >
+            <div className="category-image">
+              <img src={item.image} alt={item.name} loading="lazy" />
             </div>
-          )}
-        </div>
+            <span>{item.name}</span>
+          </Link>
+        ))}
+      </section>
 
+      <section className="container storefront-section new-arrivals-section">
+        <div className="section-intro">
+          <span className="section-kicker">JUST LANDED</span>
+          <h2>New Arrivals</h2>
+          <p>Fresh styles just in. Be the first to shop our latest drops.</p>
+          <Link className="text-button" to={categoryPath('abayas')}>SHOP ALL <ArrowRight size={15} /></Link>
+        </div>
+        <div className="arrival-grid">
+          {PRODUCTS.slice(0, 4).map((product) => (
+            <div className="arrival-card" key={product.id}>
+              <Link to={`/product/${product.slug}`} className="arrival-image">
+                <img src={product.images[0]} alt={product.title} loading="lazy" />
+                <span className="arrival-heart" aria-hidden="true"><Heart size={15} /></span>
+              </Link>
+              <Link to={`/product/${product.slug}`} className="arrival-name">{product.title}</Link>
+              <span className="arrival-price">PKR {priceSummary(product).min.toLocaleString()}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="container promo-grid">
+        <Link
+          className="promo-card promo-large"
+          to={categoryPath('abayas', 'occasion-wear-abayas')}
+        >
+          <img src="/images/occasion-abaya-sage-embroidered.jpg" alt="Summer occasion edit" loading="lazy" />
+          <div className="promo-copy light">
+            <span>NEW SEASON</span>
+            <h2>Occasion<br />Elegance</h2>
+            <p>Graceful layers for every celebration.</p>
+            <b>SHOP NOW <ArrowRight size={14} /></b>
+          </div>
+        </Link>
+        <Link
+          className="promo-card"
+          to={categoryPath('hijabs-stoles')}
+        >
+          <img src="/images/georgette-dusty-pink.jpg" alt="Hijab accessory edit" loading="lazy" />
+          <div className="promo-copy">
+            <span>THE FINISHING TOUCH</span>
+            <h2>Hijab Edit</h2>
+            <p>Soft shades and effortless finishing pieces.</p>
+            <b>SHOP HIJABS <ArrowRight size={14} /></b>
+          </div>
+        </Link>
+      </section>
+
+      <section className="container testimonials-section">
+        <h2>What Our Customers Say</h2>
+        <div className="testimonial-grid">
+          {TESTIMONIALS.map((item) => (
+            <article className="testimonial" key={item.name}>
+              <div className="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>“{item.quote}”</p>
+              <div className="testimonial-author">
+                <span>{item.name.charAt(0)}</span>
+                <strong>{item.name}</strong>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="container social-section">
+        <h2>Follow Us @abayaemporium</h2>
+        <div className="social-grid">
+          {[
+            '/images/daily wear aba 5.jpg',
+            '/images/occasion-abaya-blush-satin-cape.jpg',
+            '/images/hijab-magnets-matte-pastel.jpg',
+            '/images/daily wear aba 8.jpg',
+            '/images/georgette-dusty-pink.jpg',
+            '/images/occasion-abaya-burgundy-floral.jpg',
+          ].map((image, index) => (
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" key={image}>
+              <img src={image} alt={`Abaya Emporium style ${index + 1}`} loading="lazy" />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="container newsletter-section">
+        <div className="newsletter-mark">✉</div>
+        <div className="newsletter-copy">
+          <h2>Join ABAYA EMPORIUM</h2>
+          <p>Subscribe for early access to new arrivals, exclusive offers, and style inspiration.</p>
+        </div>
+        <form className="newsletter-form" onSubmit={(event) => event.preventDefault()}>
+          <input type="email" placeholder="Enter your email" aria-label="Email address" />
+          <button type="submit">SUBSCRIBE</button>
+        </form>
+      </section>
+
+      <section id="catalog" className="container">
         {activeCategory && (
           <div className="subcat-row" aria-label={`${activeCategory.name} subcategories`}>
             <Link

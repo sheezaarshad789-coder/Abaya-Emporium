@@ -31,7 +31,7 @@ export default function Footer() {
           <div>
             <h4>Shop</h4>
             <ul>
-              {CATEGORIES.filter((category) => category.id !== 'irani-chadar').map((category) => (
+              {CATEGORIES.map((category) => (
                 <li key={category.id}>
                   <Link to={categoryPath(category.id)}>{category.name}</Link>
                 </li>

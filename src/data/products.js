@@ -7,11 +7,20 @@ const freeVariant = (id, color, price) => ({
   stock: 12,
 });
 
-const hijab = (id, title, color, subcategoryId, fabric, image, price) => ({
+const hijab = (
+  id,
+  title,
+  color,
+  subcategoryId,
+  fabric,
+  image,
+  price,
+  categoryId = 'hijabs-stoles'
+) => ({
   id,
   slug: `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
   title,
-  categoryId: 'hijabs-stoles',
+  categoryId,
   subcategoryId,
   fabric,
   price,
@@ -23,7 +32,121 @@ const hijab = (id, title, color, subcategoryId, fabric, image, price) => ({
   variants: [freeVariant(id, color, price)],
 });
 
+const magnet = (id, title, color, image, price) => ({
+  ...hijab(id, title, color, 'hijab-magnets', 'Hijab Magnets', image, price, 'accessories'),
+  whatItIs: `${title} help hold hijab fabric in place without piercing it.`,
+  whyBuyIt: ['No-snag magnetic hold', 'Easy to use', 'Useful for everyday hijab styling'],
+});
+
+const blackAbaya = (id, title, image, price, description) => ({
+  id,
+  slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+  title,
+  categoryId: 'abayas',
+  subcategoryId: 'black-abayas',
+  fabric: 'Black Abaya',
+  price,
+  rating: 4.8,
+  reviewCount: 12,
+  images: [`/images/${image}`],
+  whatItIs: description,
+  whyBuyIt: ['Elegant full-length coverage', 'Available in length sizes 52–60', 'A versatile black wardrobe piece'],
+  variants: ['52', '54', '56', '58', '60'].map((size) => ({
+    id: `${id}-${size}`,
+    sku: `${id.toUpperCase()}-${size}`,
+    size,
+    color: 'Black',
+    price,
+    stock: 5,
+  })),
+});
+
+const dailyAbaya = (id, title, color, image, price, description) => ({
+  id,
+  slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+  title,
+  categoryId: 'abayas',
+  subcategoryId: 'daily-wear-abayas',
+  fabric: 'Daily Wear',
+  price,
+  rating: 4.8,
+  reviewCount: 12,
+  images: [`/images/${image}`],
+  whatItIs: description,
+  whyBuyIt: ['Comfortable everyday style', 'Available in length sizes 52–60', 'Full-length modest coverage'],
+  variants: ['52', '54', '56', '58', '60'].map((size) => ({
+    id: `${id}-${size}`,
+    sku: `${id.toUpperCase()}-${size}`,
+    size,
+    color,
+    price,
+    stock: 5,
+  })),
+});
+
+const occasionAbaya = (id, title, color, image, price, description) => ({
+  id,
+  slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+  title,
+  categoryId: 'abayas',
+  subcategoryId: 'occasion-wear-abayas',
+  fabric: 'Occasion Wear',
+  price,
+  rating: 4.8,
+  reviewCount: 12,
+  images: [`/images/${image}`],
+  whatItIs: description,
+  whyBuyIt: ['Elegant occasion-ready design', 'Available in length sizes 52–60', 'Full-length modest coverage'],
+  variants: ['52', '54', '56', '58', '60'].map((size) => ({
+    id: `${id}-${size}`,
+    sku: `${id.toUpperCase()}-${size}`,
+    size,
+    color,
+    price,
+    stock: 5,
+  })),
+});
+
 export const PRODUCTS = [
+  blackAbaya('black-abaya-01', 'Tie-Front Flowing Black Abaya', 'balck abaa 1.jpg', 4500, 'A flowing black abaya with a relaxed drape and tie-front detail.'),
+  blackAbaya('black-abaya-02', 'Floral Embroidered Black Abaya', 'black aba 2.jpg', 5500, 'A black abaya with floral embroidery along the cuffs and hem.'),
+  blackAbaya('black-abaya-03', 'Scallop-Trim Black Abaya', 'black aba 3.jpg', 5000, 'A black abaya with contrasting scalloped trim down the front and sleeves.'),
+  blackAbaya('black-abaya-04', 'Contrast-Trim Black Abaya', 'black aba 4.jpg', 5000, 'A classic black abaya finished with elegant light contrast piping.'),
+  blackAbaya('black-abaya-05', 'Applique Floral Black Abaya', 'black aba 5.jpg', 5500, 'A graceful black abaya decorated with floral applique details.'),
+  blackAbaya('black-abaya-06', 'Butterfly-Sleeve Black Abaya', 'black aba 6.jpg', 4500, 'A simple, flowing black abaya with wide butterfly-style sleeves.'),
+  blackAbaya('black-abaya-07', 'Geometric Embroidered Black Abaya', 'black aba 7.jpg', 5500, 'A black abaya featuring geometric embroidery along the front and cuffs.'),
+  blackAbaya('black-abaya-08', 'Pearl-Cuff Open Black Abaya', 'black aba 8.jpg', 5500, 'An open black abaya with pearl-style embellishment on the sleeves.'),
+  blackAbaya('black-abaya-09', 'Button-Front Black Abaya', 'black aba 9.jpg', 4500, 'A clean, button-front black abaya with softly gathered sleeves.'),
+  blackAbaya('black-abaya-10', 'Studded Branch Black Abaya', 'black aba 10.jpg', 5500, 'A black abaya accented with subtle branch-like stud embellishment.'),
+  blackAbaya('black-abaya-11', 'Floral Scallop-Edge Black Abaya', 'black aba 11.jpg', 5500, 'A black abaya with delicate floral details and scalloped edging.'),
+  blackAbaya('black-abaya-12', 'Crystal Vine Black Abaya', 'black aba 12.jpg', 5500, 'A black abaya featuring graceful crystal-like vine detailing.'),
+
+  dailyAbaya('daily-wear-abaya-01', 'Mauve Draped Daily Wear Abaya', 'Mauve', 'daily wear aba 1.jpg', 4500, 'A relaxed mauve abaya with a soft drape and layered shoulder detail.'),
+  dailyAbaya('daily-wear-abaya-02', 'Mocha Button-Front Daily Wear Abaya', 'Mocha Brown', 'daily wear aba 2.jpg', 4500, 'A practical mocha-brown abaya with a full button front and gathered cuffs.'),
+  dailyAbaya('daily-wear-abaya-03', 'Taupe Contrast-Trim Daily Wear Abaya', 'Taupe', 'daily wear aba 3.jpg', 4800, 'A light taupe open-style abaya finished with clean ivory trim.'),
+  dailyAbaya('daily-wear-abaya-04', 'Mauve Floral-Trim Daily Wear Abaya', 'Mauve', 'daily wear aba 4.jpg', 5000, 'A mauve abaya accented with delicate floral trim along the front and cuffs.'),
+  dailyAbaya('daily-wear-abaya-05', 'Blush Bow-Print Daily Wear Abaya', 'Blush Pink', 'daily wear aba 5.jpg', 4800, 'A soft blush abaya with a subtle all-over bow print.'),
+  dailyAbaya('daily-wear-abaya-06', 'Forest Green Daily Wear Abaya', 'Forest Green', 'daily wear aba 6.jpg', 4500, 'A simple forest-green abaya with a relaxed everyday silhouette.'),
+  dailyAbaya('daily-wear-abaya-07', 'Sand Tie-Cuff Daily Wear Abaya', 'Sand Beige', 'daily wear aba 7.jpg', 4500, 'A sand-beige abaya with a loose fit and adjustable tie cuffs.'),
+  dailyAbaya('daily-wear-abaya-08', 'Steel Blue Button-Detail Daily Wear Abaya', 'Steel Blue', 'daily wear aba 8.jpg', 4500, 'A flowing steel-blue abaya with button detailing down the front.'),
+  dailyAbaya('daily-wear-abaya-09', 'Chocolate Contrast-Trim Daily Wear Abaya', 'Chocolate Brown', 'daily wear aba 9.jpg', 4800, 'A chocolate-brown abaya with fine contrast stitching along the front and sleeves.'),
+  dailyAbaya('daily-wear-abaya-10', 'Beige Pocket Daily Wear Abaya', 'Beige', 'daily wear aba 10.jpg', 4500, 'A relaxed beige abaya with practical pockets and subtle cuff accents.'),
+  dailyAbaya('daily-wear-abaya-11', 'Espresso Embroidered Daily Wear Abaya', 'Espresso Brown', 'daily wear aba 11.jpg', 5000, 'An espresso-brown abaya with understated embroidered trim.'),
+  dailyAbaya('daily-wear-abaya-12', 'Cocoa Bow-Embroidered Daily Wear Abaya', 'Cocoa Brown', 'daily wear aba 12.jpg', 5000, 'A cocoa-brown abaya decorated with a delicate repeating bow motif.'),
+
+  occasionAbaya('occasion-abaya-silver-floral-cuffs', 'Silver Grey Floral-Cuff Occasion Abaya', 'Silver Grey', 'occasion-abaya-silver-floral-cuffs.jpg', 7500, 'A flowing silver-grey occasion abaya with richly embroidered floral cuffs.'),
+  occasionAbaya('occasion-abaya-blush-satin-cape', 'Blush Pink Satin-Cape Occasion Abaya', 'Blush Pink', 'occasion-abaya-blush-satin-cape.jpg', 6500, 'A blush pink occasion dress layered with a luminous satin-finish cape.'),
+  occasionAbaya('occasion-abaya-ivory-satin-cape', 'Ivory Satin-Cape Occasion Abaya', 'Ivory', 'occasion-abaya-ivory-satin-cape.jpg', 6500, 'An elegant ivory ensemble with a flowing satin-finish cape and matching scarf.'),
+  occasionAbaya('occasion-abaya-white-silver-trim', 'White Silver-Trim Occasion Abaya', 'White', 'occasion-abaya-white-silver-trim.jpg', 7000, 'A bright white occasion abaya finished with refined silver detailing.'),
+  occasionAbaya('occasion-abaya-chocolate-satin-cape', 'Chocolate Brown Satin-Cape Occasion Abaya', 'Chocolate Brown', 'occasion-abaya-chocolate-satin-cape.jpg', 6500, 'A rich chocolate-brown ensemble with a glossy, flowing cape layer.'),
+  occasionAbaya('occasion-abaya-burgundy-floral', 'Burgundy Floral-Embroidered Occasion Abaya', 'Burgundy and Cream', 'occasion-abaya-burgundy-floral.jpg', 7500, 'A burgundy and cream occasion abaya with floral embroidery across the front and sleeves.'),
+  occasionAbaya('occasion-abaya-07', 'Teal Blue Flowing Occasion Abaya', 'Teal Blue', 'occasion-abaya-teal-blue.jpg', 6500, 'A flowing teal-blue occasion abaya with a graceful, draped silhouette.'),
+  occasionAbaya('occasion-abaya-08', 'Brown Sequin Cape Occasion Abaya', 'Brown', 'occasion-abaya-brown-sequin.jpg', 7500, 'A rich brown open abaya with subtle all-over sequin shimmer.'),
+  occasionAbaya('occasion-abaya-09', 'Silver Shimmer Layered Occasion Abaya', 'Silver Grey', 'occasion-abaya-silver-shimmer.jpg', 7000, 'A silver shimmer outer layer styled over a clean ivory inner abaya.'),
+  occasionAbaya('occasion-abaya-10', 'Ivory Satin Occasion Abaya', 'Ivory', 'occasion-abaya-ivory-satin.jpg', 7000, 'A soft ivory satin-finish abaya with a fluid cape-like drape.'),
+  occasionAbaya('occasion-abaya-11', 'Sage Embroidered Occasion Abaya', 'Sage Green', 'occasion-abaya-sage-embroidered.jpg', 8000, 'A sage-green occasion abaya with ornate silver floral embroidery and beadwork.'),
+  occasionAbaya('occasion-abaya-12', 'Grey Floral-Lace Occasion Abaya', 'Grey', 'occasion-abaya-grey-lace.jpg', 7500, 'A grey open abaya with floral lace embellishment over a dark inner layer.'),
+
   hijab('georgette-dark-beige', 'Dark Beige Georgette Hijab', 'Dark Beige', 'georgette', 'Georgette', 'georgette-dark-beige.jpg', 1800),
   hijab('georgette-cool-grey', 'Cool Grey Georgette Hijab', 'Cool Grey', 'georgette', 'Georgette', 'georgette-cool-grey.jpg', 1800),
   hijab('georgette-dusty-pink', 'Dusty Pink Georgette Hijab', 'Dusty Pink', 'georgette', 'Georgette', 'georgette-dusty-pink.jpg', 1800),
@@ -66,6 +189,23 @@ export const PRODUCTS = [
   hijab('silk-silver', 'Silver Satin Silk Hijab', 'Silver', 'silk', 'Satin Silk', 'satin-silk-hijab-silver.jpg', 2200),
   hijab('silk-sky-blue', 'Sky Blue Satin Silk Hijab', 'Sky Blue', 'silk', 'Satin Silk', 'satin-silk-hijab-sky-blue.jpg', 2200),
   hijab('silk-taupe', 'Taupe Satin Silk Hijab', 'Taupe', 'silk', 'Satin Silk', 'satin-silk-hijab-taupe.jpg', 2200),
+
+  hijab('saudi-niqab-chestnut', 'Chestnut Saudi Niqab', 'Chestnut Brown', 'saudi-niqabs', 'Niqab', 'saudi-niqab-chestnut.jpg', 1500, 'niqabs'),
+  hijab('saudi-niqab-color-collection', 'Color Collection Saudi Niqab', 'Assorted Colors', 'saudi-niqabs', 'Niqab', 'saudi-niqab-color-collection.jpg', 1500, 'niqabs'),
+  hijab('saudi-niqab-gold-embroidery', 'Black Saudi Niqab with Gold Embroidery', 'Black', 'saudi-niqabs', 'Embroidered Niqab', 'saudi-niqab-gold-embroidery.jpg', 2200, 'niqabs'),
+  hijab('saudi-niqab-coffee-handwork', 'Coffee Brown Handwork Saudi Niqab', 'Coffee Brown', 'saudi-niqabs', 'Handwork Niqab', 'saudi-niqab-coffee-handwork.jpg', 2200, 'niqabs'),
+  hijab('saudi-niqab-color-assortment', 'Color Assortment Saudi Niqab', 'Assorted Colors', 'saudi-niqabs', 'Niqab', 'saudi-niqab-color-assortment.jpg', 1500, 'niqabs'),
+  hijab('saudi-niqab-nose-string', 'Black Nose-String Saudi Niqab', 'Black', 'saudi-niqabs', 'Chiffon Niqab', 'saudi-niqab-nose-string.jpg', 1500, 'niqabs'),
+  hijab('saudi-niqab-moka-visor', 'Moka Visor Saudi Niqab', 'Moka Brown', 'saudi-niqabs', 'Visor Niqab', 'saudi-niqab-moka-visor.jpg', 1800, 'niqabs'),
+  hijab('saudi-niqab-floral-embroidery', 'Black Floral Embroidered Saudi Niqab', 'Black', 'saudi-niqabs', 'Embroidered Niqab', 'saudi-niqab-floral-embroidery.jpg', 2200, 'niqabs'),
+  hijab('saudi-niqab-v-shape', 'Black V-Shape Saudi Niqab', 'Black', 'saudi-niqabs', 'V-Shape Niqab', 'saudi-niqab-v-shape.jpg', 1800, 'niqabs'),
+
+  magnet('magnet-matte-pastel', 'Matte Pastel Hijab Magnets', 'Assorted Pastels', 'hijab-magnets-matte-pastel.jpg', 500),
+  magnet('magnet-heart-shape', 'Heart-Shape Hijab Magnets', 'Assorted Colors', 'hijab-magnets-heart-shape.jpg', 700),
+  magnet('magnet-four-pair-set', 'Four-Pair Magnetic Hijab Pin Set', 'Assorted Colors', 'hijab-magnets-four-pair-set.jpg', 800),
+  magnet('magnet-neutral-set', 'Minimal Neutral Hijab Magnets', 'Neutral', 'hijab-magnets-neutral-set.jpg', 600),
+  magnet('magnet-decorative-set', 'Decorative No-Snag Hijab Magnet Set', 'Assorted Colors', 'hijab-magnets-decorative-set.jpg', 1200),
+  magnet('magnet-metallic-no-snag', 'Metallic No-Snag Hijab Magnets', 'Metallic', 'hijab-magnets-metallic-no-snag.jpg', 600),
 ];
 
 export function getProductBySlug(slug) {
