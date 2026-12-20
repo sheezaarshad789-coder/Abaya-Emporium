@@ -32,10 +32,66 @@ const hijab = (
   variants: [freeVariant(id, color, price)],
 });
 
+const simpleNiqab = (id, title, color, fabric, image, price, description) => ({
+  ...hijab(id, title, color, 'simple-niqabs', fabric, image, price, 'niqabs'),
+  whatItIs: description,
+  whyBuyIt: ['Lightweight face coverage', 'Simple everyday style', 'Free size'],
+});
+
+const khimarProduct = (id, title, color, fabric, image, price, description, features) => ({
+  ...hijab(id, title, color, 'khimar', fabric, image, price, 'jilbabs-khimar'),
+  rating: 0,
+  reviewCount: 0,
+  whatItIs: description,
+  whyBuyIt: [...features, 'Free size'],
+});
+
 const magnet = (id, title, color, image, price) => ({
   ...hijab(id, title, color, 'hijab-magnets', 'Hijab Magnets', image, price, 'accessories'),
   whatItIs: `${title} help hold hijab fabric in place without piercing it.`,
   whyBuyIt: ['No-snag magnetic hold', 'Easy to use', 'Useful for everyday hijab styling'],
+});
+
+const commonPin = (id, title, color, image, price, description) => ({
+  ...hijab(id, title, color, 'common-pins', 'Common Pins', image, price, 'accessories'),
+  whatItIs: description,
+  whyBuyIt: ['Decorative finishing touch for hijab styles', 'Lightweight and easy to wear', 'Free size'],
+});
+
+const softPastelPin = (id, title, color, image, price, description) => ({
+  ...hijab(id, title, color, 'soft-pastel-hijab-pins', 'Soft Pastel Hijab Pins', image, price, 'accessories'),
+  whatItIs: description,
+  whyBuyIt: ['Soft colors for everyday hijab styling', 'Lightweight and easy to wear', 'Free size'],
+});
+
+const digitalRingCounter = (id, title, color, image, price, description) => ({
+  ...hijab(id, title, color, 'ring-counters', 'Digital Ring Counter', image, price, 'accessories'),
+  whatItIs: description,
+  whyBuyIt: ['Convenient wearable counting', 'Clear digital display', 'One size'],
+});
+
+const manualRingCounter = (id, title, color, image, price, description) => ({
+  ...hijab(id, title, color, 'manual-counters', 'Manual Ring Counter', image, price, 'accessories'),
+  whatItIs: description,
+  whyBuyIt: ['Compact finger-ring design', 'Easy count and reset', 'One size'],
+});
+
+const onePiecePrayerAbaya = (id, title, color, image, price, description) => ({
+  ...hijab(id, title, color, 'one-piece-prayer-abayas', '1-Piece Prayer Abaya', image, price, 'prayer-wear'),
+  whatItIs: description,
+  whyBuyIt: ['One-piece full-coverage design for salah', 'Attached head covering', 'Free size'],
+});
+
+const twoPiecePrayerSet = (id, title, color, image, price, description) => ({
+  ...hijab(id, title, color, 'two-piece-prayer-sets', '2-Piece Prayer Set', image, price, 'prayer-wear'),
+  whatItIs: description,
+  whyBuyIt: ['Two-piece set with a matching khimar and skirt', 'Full coverage for salah and travel', 'Free size'],
+});
+
+const travelPrayerSet = (id, title, color, image, price, description) => ({
+  ...hijab(id, title, color, 'travel-prayer-sets', 'Travel Prayer Set', image, price, 'prayer-wear'),
+  whatItIs: description,
+  whyBuyIt: ['Compact prayer essentials for travel', 'Easy to carry and store', 'Free size'],
 });
 
 const blackAbaya = (id, title, image, price, description) => ({
@@ -107,6 +163,29 @@ const occasionAbaya = (id, title, color, image, price, description) => ({
   })),
 });
 
+const saudiJilbab = (id, title, color, images, price, description, features) => ({
+  id,
+  slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+  title,
+  categoryId: 'jilbabs-khimar',
+  subcategoryId: 'saudi-jilbabs',
+  fabric: 'Saudi Jilbab Set',
+  price,
+  rating: 0,
+  reviewCount: 0,
+  images: images.map((image) => `/images/${image}`),
+  whatItIs: description,
+  whyBuyIt: [...features, 'Available in length sizes 52–60'],
+  variants: ['52', '54', '56', '58', '60'].map((size) => ({
+    id: `${id}-${size}`,
+    sku: `${id.toUpperCase()}-${size}`,
+    size,
+    color,
+    price,
+    stock: 5,
+  })),
+});
+
 export const PRODUCTS = [
   blackAbaya('black-abaya-01', 'Tie-Front Flowing Black Abaya', 'balck abaa 1.jpg', 4500, 'A flowing black abaya with a relaxed drape and tie-front detail.'),
   blackAbaya('black-abaya-02', 'Floral Embroidered Black Abaya', 'black aba 2.jpg', 5500, 'A black abaya with floral embroidery along the cuffs and hem.'),
@@ -146,6 +225,203 @@ export const PRODUCTS = [
   occasionAbaya('occasion-abaya-10', 'Ivory Satin Occasion Abaya', 'Ivory', 'occasion-abaya-ivory-satin.jpg', 7000, 'A soft ivory satin-finish abaya with a fluid cape-like drape.'),
   occasionAbaya('occasion-abaya-11', 'Sage Embroidered Occasion Abaya', 'Sage Green', 'occasion-abaya-sage-embroidered.jpg', 8000, 'A sage-green occasion abaya with ornate silver floral embroidery and beadwork.'),
   occasionAbaya('occasion-abaya-12', 'Grey Floral-Lace Occasion Abaya', 'Grey', 'occasion-abaya-grey-lace.jpg', 7500, 'A grey open abaya with floral lace embellishment over a dark inner layer.'),
+
+  khimarProduct(
+    'khimar-slate-blue-layered',
+    'Slate Blue Layered Khimar',
+    'Slate Blue',
+    'Layered Khimar',
+    'khimar-slate-blue-layered.jpg',
+    2800,
+    'A slate-blue layered khimar with a softly draped front and generous shoulder coverage, shown styled over a white outfit.',
+    ['Layered drape', 'Generous shoulder coverage']
+  ),
+  khimarProduct(
+    'khimar-mocha-tiered',
+    'Mocha Tiered Khimar',
+    'Mocha Brown',
+    'Tiered Khimar',
+    'khimar-mocha-tiered.jpg',
+    2800,
+    'A mocha-brown khimar with cascading layers and a softly rounded outline.',
+    ['Cascading layered panels', 'Softly rounded outline']
+  ),
+  khimarProduct(
+    'khimar-burgundy-ruffle',
+    'Burgundy Ruffle-Layer Khimar',
+    'Burgundy',
+    'Layered Khimar',
+    'khimar-burgundy-ruffle.jpg',
+    3000,
+    'A deep burgundy khimar with multiple flowing tiers and ruffle-style edges.',
+    ['Multi-tier design', 'Ruffle-style edges']
+  ),
+  khimarProduct(
+    'khimar-sage-styled',
+    'Sage Layered Khimar',
+    'Sage Green',
+    'Layered Khimar',
+    'khimar-sage-styled.jpg',
+    3000,
+    'A sage-green layered khimar shown from the back with a brown abaya. The abaya and accessories are for styling inspiration and are not included.',
+    ['Layered back drape', 'Shown styled with an abaya']
+  ),
+  khimarProduct(
+    'khimar-olive-layered',
+    'Olive Green Layered Khimar',
+    'Olive Green',
+    'Layered Khimar',
+    'khimar-olive-layered.jpg',
+    3000,
+    'An olive-green layered khimar with a softly rounded face opening and a flowing front, shown with a separate light-colored outfit.',
+    ['Layered front drape', 'Softly rounded face opening']
+  ),
+  khimarProduct(
+    'khimar-olive-niqab-butterfly',
+    'Olive Butterfly Khimar with Niqab',
+    'Olive Green',
+    'Butterfly Khimar',
+    'khimar-olive-niqab-butterfly.jpg',
+    3300,
+    'A long olive butterfly-style khimar shown with a matching face veil and flowing full-length layers.',
+    ['Butterfly-style shape', 'Matching face veil shown']
+  ),
+  khimarProduct(
+    'khimar-teal-layered',
+    'Teal Layered Khimar',
+    'Teal',
+    'Layered Khimar',
+    'khimar-teal-layered.jpg',
+    3000,
+    'A rich teal khimar with cascading shoulder layers and a softly draped silhouette.',
+    ['Cascading shoulder layers', 'Softly draped silhouette']
+  ),
+  khimarProduct(
+    'khimar-navy-cap-style',
+    'Navy Cap-Style Long Khimar',
+    'Navy Blue',
+    'Cap-Style Khimar',
+    'khimar-navy-cap-style.jpg',
+    3200,
+    'A deep navy cap-style khimar with a long, flowing drape over the shoulders and back.',
+    ['Cap-style design', 'Long back drape']
+  ),
+  khimarProduct(
+    'khimar-sage-oval-three-layer',
+    'Sage 3-Layer Oval Chiffon Khimar',
+    'Sage',
+    'Chiffon',
+    'khimar-sage-oval-three-layer.jpg',
+    3500,
+    'A sage chiffon khimar with three oval layers and a long back drape.',
+    ['Three oval layers', 'Long back drape']
+  ),
+  khimarProduct(
+    'khimar-lavender-three-layer',
+    'Lavender 3-Layer Khimar',
+    'Lavender',
+    'Layered Khimar',
+    'khimar-lavender-three-layer.jpg',
+    3300,
+    'A soft lavender khimar with three flowing layers and a long, tapered back.',
+    ['Three flowing layers', 'Long back drape']
+  ),
+  khimarProduct(
+    'khimar-seafoam-diamond-three-layer',
+    'Seafoam 3-Layer Diamond Chiffon Khimar',
+    'Seafoam',
+    'Chiffon',
+    'khimar-seafoam-diamond-three-layer.jpg',
+    3500,
+    'A seafoam chiffon khimar with three layered panels that fall into a pointed, diamond-like back shape.',
+    ['Three chiffon layers', 'Diamond-shaped back drape']
+  ),
+
+  saudiJilbab(
+    'saudi-jilbab-charcoal-button-front',
+    'Charcoal Button-Front Saudi Jilbab Set',
+    'Charcoal',
+    ['saudi-jilbab-charcoal-button-front.jpg'],
+    6500,
+    'A full-length charcoal Saudi jilbab set with a matching niqab, gathered sleeve cuffs, and button detailing down the front.',
+    ['Button-front detailing', 'Gathered sleeve cuffs', 'Matching niqab']
+  ),
+  saudiJilbab(
+    'saudi-jilbab-black-layered',
+    'Black Layered Saudi Jilbab Set',
+    'Black',
+    ['saudi-jilbab-black-layered-front.jpg', 'saudi-jilbab-black-layered-seated.jpg'],
+    6500,
+    'A flowing black Saudi jilbab set with a matching niqab and softly layered draping. Two views show the relaxed silhouette and gathered cuffs.',
+    ['Softly layered drape', 'Gathered sleeve cuffs', 'Matching niqab']
+  ),
+  saudiJilbab(
+    'saudi-jilbab-olive-double-layer',
+    'Olive Double-Layer Saudi Jilbab Set',
+    'Olive Green',
+    ['saudi-jilbab-olive-double-layer.jpg'],
+    6800,
+    'An olive-green Saudi jilbab set with a matching niqab and a flowing double-layer front for an elegant, full-length silhouette.',
+    ['Double-layer front', 'Matching niqab', 'Flowing full-length silhouette']
+  ),
+  saudiJilbab(
+    'saudi-jilbab-white-double-layer',
+    'White Double-Layer Saudi Jilbab Set',
+    'White',
+    ['saudi-jilbab-white-double-layer.jpg'],
+    6800,
+    'A white Saudi jilbab set with a matching niqab and a softly draped double-layer front.',
+    ['Double-layer front', 'Matching niqab', 'Softly draped silhouette']
+  ),
+  saudiJilbab(
+    'saudi-jilbab-black-full-coverage',
+    'Classic Black Full-Coverage Saudi Jilbab',
+    'Black',
+    ['saudi-jilbab-black-full-coverage.jpg'],
+    6200,
+    'A classic black Saudi jilbab with a loose, flowing full-length shape and a draped head covering.',
+    ['Classic all-black look', 'Loose, flowing silhouette', 'Full-length coverage']
+  ),
+  saudiJilbab(
+    'saudi-jilbab-dusty-rose-double-layer',
+    'Dusty Rose Double-Layer Niqab Jilbab Set',
+    'Dusty Rose',
+    ['saudi-jilbab-dusty-rose-full-set.jpg', 'saudi-jilbab-dusty-rose-draped.jpg'],
+    7000,
+    'A dusty-rose Saudi jilbab set with a matching niqab, layered front panels, and softly gathered sleeve details.',
+    ['Layered front panels', 'Matching niqab', 'Gathered sleeve details']
+  ),
+  saudiJilbab(
+    'saudi-jilbab-charcoal-draped',
+    'Charcoal Draped Saudi Jilbab Set',
+    'Charcoal',
+    ['saudi-jilbab-charcoal-draped.jpg'],
+    6800,
+    'A deep charcoal Saudi jilbab set with a matching niqab and a fluid, draped outer layer.',
+    ['Draped outer layer', 'Matching niqab', 'Full-length silhouette']
+  ),
+
+  onePiecePrayerAbaya('prayer-chadar-charcoal-floral', 'Charcoal Floral 1-Piece Prayer Abaya', 'Charcoal Floral', 'prayer chader 1.jpg', 1500, 'A charcoal one-piece prayer abaya with an attached head covering and all-over floral print.'),
+  onePiecePrayerAbaya('prayer-chadar-black-bow-print', 'Black Bow-Print 1-Piece Prayer Abaya', 'Black', 'prayer chader 2.jpg', 1500, 'A black one-piece prayer abaya with an attached head covering and delicate repeating bow print.'),
+  onePiecePrayerAbaya('prayer-chadar-maroon-dots', 'Maroon Polka-Dot 1-Piece Prayer Abaya', 'Maroon', 'prayer chader 3.jpg', 1500, 'A maroon one-piece prayer abaya with an attached head covering and subtle polka-dot pattern.'),
+  onePiecePrayerAbaya('prayer-chadar-brown-print', 'Brown Printed 1-Piece Prayer Abaya', 'Brown', 'prayer chader4.jpg', 1500, 'A warm brown one-piece prayer abaya with an attached head covering and traditional all-over print.'),
+  onePiecePrayerAbaya('prayer-chadar-white-black-dots', 'White Polka-Dot 1-Piece Prayer Abaya', 'White and Black', 'prayer chader 5.jpg', 1500, 'A white one-piece prayer abaya with an attached head covering and black polka-dot print.'),
+  onePiecePrayerAbaya('prayer-chadar-white-lace', 'White Lace-Trim 1-Piece Prayer Abaya', 'White', 'prayer chader 6.jpg', 1500, 'A flowing white one-piece prayer abaya with an attached head covering and delicate lace trim.'),
+  onePiecePrayerAbaya('prayer-chadar-arabic-polka-dot', 'Arabic-Style Polka-Dot 1-Piece Prayer Abaya', 'White and Black', 'prayer chader 7.jpg', 1500, 'A white one-piece prayer abaya with an attached head covering and Arabic-style black polka-dot pattern.'),
+
+  twoPiecePrayerSet('prayer-set-2pc-navy', 'Navy Blue 2-Piece Prayer Set', 'Navy Blue', 'two-piece-prayer-set-navy.jpg', 2500, 'A navy blue two-piece prayer set with a matching khimar and skirt.'),
+  twoPiecePrayerSet('prayer-set-2pc-lavender', 'Lavender 2-Piece Prayer Set', 'Lavender', 'two-piece-prayer-set-lavender.jpg', 2500, 'A soft lavender two-piece prayer set with a matching khimar and skirt.'),
+  twoPiecePrayerSet('prayer-set-2pc-olive', 'Olive Green 2-Piece Prayer Set', 'Olive Green', 'two-piece-prayer-set-olive.jpg', 2500, 'An olive green two-piece prayer set with a matching khimar and skirt.'),
+  twoPiecePrayerSet('prayer-set-2pc-white', 'White 2-Piece Prayer Set', 'White', 'two-piece-prayer-set-white.jpg', 2500, 'A classic white two-piece prayer set with a matching khimar and skirt.'),
+  twoPiecePrayerSet('prayer-set-2pc-grey', 'Light Grey 2-Piece Prayer Set', 'Light Grey', 'two-piece-prayer-set-grey.jpg', 2500, 'A light grey two-piece prayer set with a matching khimar and skirt.'),
+  twoPiecePrayerSet('prayer-set-2pc-lilac', 'Lilac 2-Piece Prayer Set', 'Lilac', 'two-piece-prayer-set-lilac.jpg', 2500, 'A graceful lilac two-piece prayer set with a matching khimar and skirt.'),
+
+  travelPrayerSet('travel-prayer-nude', 'Nude Travel Prayer Mat Set', 'Nude', 'travel-prayer-set-nude.jpg', 3000, 'A compact floral prayer mat set in soft nude and complementary colors, made for travel.'),
+  travelPrayerSet('travel-prayer-teal', 'Teal Satin Travel Prayer Set', 'Teal', 'travel-prayer-set-satin-teal.jpg', 3000, 'A teal prayer mat set with a matching satin pouch and prayer beads.'),
+  travelPrayerSet('travel-prayer-lilac', 'Lilac Satin Travel Prayer Set', 'Lilac', 'travel-prayer-set-satin-lilac.jpg', 3000, 'A lilac prayer mat set with a matching satin pouch and prayer beads.'),
+  travelPrayerSet('travel-prayer-assorted', 'Assorted Foldable Travel Prayer Mat Set', 'Assorted', 'travel-prayer-mat-assorted.jpg', 3000, 'A lightweight assortment of foldable prayer mats in compact drawstring pouches.'),
+  travelPrayerSet('travel-prayer-pink-beads', 'Pink Prayer Rug Set with Beads', 'Pink', 'travel-prayer-set-pink-beads.jpg', 3000, 'A soft pink prayer rug set with matching travel pouch and prayer beads.'),
+  travelPrayerSet('travel-prayer-black-beads', 'Black Prayer Rug Set with 99 Beads', 'Black', 'travel-prayer-set-black-beads.jpg', 3000, 'A black prayer rug set with a matching travel bag and 99 prayer beads.'),
 
   hijab('georgette-dark-beige', 'Dark Beige Georgette Hijab', 'Dark Beige', 'georgette', 'Georgette', 'georgette-dark-beige.jpg', 1800),
   hijab('georgette-cool-grey', 'Cool Grey Georgette Hijab', 'Cool Grey', 'georgette', 'Georgette', 'georgette-cool-grey.jpg', 1800),
@@ -200,12 +476,40 @@ export const PRODUCTS = [
   hijab('saudi-niqab-floral-embroidery', 'Black Floral Embroidered Saudi Niqab', 'Black', 'saudi-niqabs', 'Embroidered Niqab', 'saudi-niqab-floral-embroidery.jpg', 2200, 'niqabs'),
   hijab('saudi-niqab-v-shape', 'Black V-Shape Saudi Niqab', 'Black', 'saudi-niqabs', 'V-Shape Niqab', 'saudi-niqab-v-shape.jpg', 1800, 'niqabs'),
 
+  simpleNiqab('simple-niqab-pink-tieback', 'Pink Tie-Back Simple Niqab', 'Pink', 'Simple Niqab', 'simple-niqab-pink-tieback.jpg', 250, 'A pink tie-back niqab for lightweight face coverage.'),
+  simpleNiqab('simple-niqab-half-assortment', 'Assorted Color Half Niqabs', 'Assorted Colors', 'Half Niqab', 'simple-niqab-half-color-assortment.jpg', 250, 'Shown in black, rust, dark brown, olive green, beige, and dusty rose.'),
+  simpleNiqab('simple-niqab-chiffon-colors', 'Chiffon Tie-Back Niqab Collection', 'Assorted Colors', 'Chiffon Niqab', 'simple-niqab-chiffon-color-collection.jpg', 250, 'Shown in deep green, sage green, burgundy, mauve, slate blue, and charcoal grey.'),
+  simpleNiqab('simple-niqab-mauve-brown', 'Mauve and Brown Simple Niqabs', 'Mauve and Brown', 'Simple Niqab', 'simple-niqab-mauve-brown.jpg', 250, 'Shown in dusty rose and cocoa brown.'),
+  simpleNiqab('simple-niqab-colorful-collection', 'Colorful Simple Niqab Collection', 'Assorted Colors', 'Simple Niqab', 'simple-niqab-colorful-collection.jpg', 250, 'Shown in black, plum purple, dusty pink, and taupe beige.'),
+
   magnet('magnet-matte-pastel', 'Matte Pastel Hijab Magnets', 'Assorted Pastels', 'hijab-magnets-matte-pastel.jpg', 500),
   magnet('magnet-heart-shape', 'Heart-Shape Hijab Magnets', 'Assorted Colors', 'hijab-magnets-heart-shape.jpg', 700),
   magnet('magnet-four-pair-set', 'Four-Pair Magnetic Hijab Pin Set', 'Assorted Colors', 'hijab-magnets-four-pair-set.jpg', 800),
   magnet('magnet-neutral-set', 'Minimal Neutral Hijab Magnets', 'Neutral', 'hijab-magnets-neutral-set.jpg', 600),
   magnet('magnet-decorative-set', 'Decorative No-Snag Hijab Magnet Set', 'Assorted Colors', 'hijab-magnets-decorative-set.jpg', 1200),
   magnet('magnet-metallic-no-snag', 'Metallic No-Snag Hijab Magnets', 'Metallic', 'hijab-magnets-metallic-no-snag.jpg', 600),
+
+  commonPin('pin-blue-glass-head', 'Blue Glass-Head Sewing Pins', 'Blue and Teal', 'common-pins-blue-glass-head.jpg', 150, 'A set of slim sewing pins finished with colorful blue and teal glass heads.'),
+  commonPin('pin-colorful-flower-wheel', 'Colorful Flower Hijab Pins', 'Assorted Colors', 'common-pins-flower-wheel.jpg', 250, 'Decorative flower-shaped hijab pins in a bright assortment of colors.'),
+  commonPin('pin-crochet-flowers', 'Crochet Flower Hijab Pins', 'Pastel Colors', 'common-pins-crochet-flowers.jpg', 350, 'A pastel assortment of crochet flower pins with delicate pearl-style centers.'),
+  commonPin('pin-decorative-assortment', 'Decorative Hijab Pin Set', 'Pastel Colors', 'common-pins-decorative-assortment.jpg', 300, 'A delicate assortment of floral, bow, and butterfly hijab pins.'),
+  commonPin('pin-metallic-head', 'Metallic Multi-Color Head Pins', 'Metallic', 'common-pins-metallic-head.jpg', 200, 'A practical set of slim pins with metallic gold, silver, and bronze-colored heads.'),
+  commonPin('pin-pearl-flower', 'Pearl Flower Hijab Pins', 'Black and Blush', 'common-pins-pearl-flower.jpg', 250, 'Elegant flower-shaped pins with pearl-style centers in classic and soft shades.'),
+  commonPin('pin-pastel-bow', 'Pastel Bow Hijab Pins', 'Pastel Colors', 'common-pins-bow.jpg', 300, 'A playful set of translucent bow-shaped pins in soft pastel colors.'),
+  commonPin('pin-satin-rose', 'Satin Rose Hijab Pins', 'Assorted Colors', 'common-pins-satin-rose.jpg', 350, 'Satin rose pins in an assortment of rich and soft colors.'),
+
+  softPastelPin('soft-pin-heart-shaped', 'Heart-Shaped Hijab Pins', 'Blush and Cream', 'soft-pastel-pins-heart-shaped.jpg', 120, 'Heart-shaped hijab pins in soft blush, cream, and ivory shades.'),
+  softPastelPin('soft-pin-multicolor-loop', 'Multicolor Loop Hijab Pins', 'Assorted Pastels', 'soft-pastel-pins-multicolor-loop.jpg', 200, 'A colorful set of loop-style hijab pins with a subtle pearlescent finish.'),
+  softPastelPin('soft-pin-pearl-loop', 'Pearl-Finish Loop Hijab Pins', 'Pearl White', 'soft-pastel-pins-pearl-loop.jpg', 250, 'Minimal loop-style hijab pins finished with elegant pearl details.'),
+  softPastelPin('soft-pin-green-mix', 'Green Mix Hijab Pins', 'Green and Neutral', 'soft-pastel-pins-green-mix.jpg', 350, 'A coordinated mix of soft green, cream, black, and warm neutral hijab pins.'),
+  softPastelPin('soft-pin-black-pearl-set', 'Black and Pearl Decorative Hijab Pins', 'Black and Pearl', 'soft-pastel-pins-black-pearl-set.jpg', 450, 'A decorative hijab pin set with black beads, pearl details, and gold-tone accents.'),
+
+  digitalRingCounter('digital-ring-counter-basic', 'Digital Tasbih Ring Counter', 'Black', 'digital-ring-counter-basic.jpg', 450, 'A compact electronic ring counter with an easy-to-read digital display.'),
+  digitalRingCounter('digital-ring-counter-bluetooth', 'Bluetooth App Ring Counter', 'Assorted Colors', 'digital-ring-counter-bluetooth.jpg', 750, 'A digital ring counter with Bluetooth app connectivity, available in assorted colors.'),
+
+  manualRingCounter('manual-counter-orange', 'Orange Digital Tasbih Ring Counter', 'Orange', 'manual-counter-orange.jpg', 250, 'A bright orange finger-ring tally counter with an easy-to-read digital display.'),
+  manualRingCounter('manual-counter-bling', 'Bling Digital Tasbih Ring Counter', 'Black and Silver', 'manual-counter-bling.jpg', 400, 'A decorative finger-ring tally counter with crystal-style details and a clear digital display.'),
+  manualRingCounter('manual-counter-pink', 'Pink Digital Tasbih Ring Counter', 'Pink', 'manual-counter-pink.jpg', 550, 'A pink finger-ring tally counter set for convenient tasbih counting and quick reset.'),
 ];
 
 export function getProductBySlug(slug) {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Heart } from 'lucide-react';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import {
   CATEGORIES,
@@ -11,33 +11,37 @@ import {
 } from '../data/catalog';
 import ProductCard from '../components/ProductCard';
 
-const HERO_MODEL_IMAGE = '/images/daily wear aba 1.jpg';
+const HERO_MODEL_IMAGE = '/images/hero%20image.png';
 
 const CATEGORY_TILES = [
-  { name: 'Dresses', subcategory: 'occasion-wear-abayas', image: '/images/occasion-abaya-blush-satin-cape.jpg' },
-  { name: 'Abayas', subcategory: 'daily-wear-abayas', image: '/images/daily wear aba 3.jpg' },
+  { name: 'Abayas', subcategory: 'daily-wear-abayas', image: '/images/black aba 3.jpg' },
+  { name: 'Jilbabs', subcategory: 'saudi-jilbabs', image: '/images/saudi-jilbab-olive-double-layer.jpg' },
+  { name: 'Niqabs', subcategory: 'saudi-niqabs', image: '/images/saudi-niqab-chestnut.jpg' },
   { name: 'Hijabs', subcategory: 'georgette', image: '/images/georgette-dusty-pink.jpg' },
-  { name: 'Niqabs', subcategory: 'saudi-niqabs', image: '/images/saudi-niqab-v-shape.jpg' },
+  { name: '1-Piece Prayer Abayas', subcategory: 'one-piece-prayer-abayas', image: '/images/prayer chader 1.jpg' },
   { name: 'Accessories', subcategory: 'hijab-magnets', image: '/images/hijab-magnets-matte-pastel.jpg' },
-  { name: 'Prayer Wear', subcategory: 'one-piece-prayer-abayas', image: '/images/daily wear aba 12.jpg' },
 ];
 
 const TESTIMONIALS = [
-  { quote: 'The quality is incredible and the styles are timeless. ABAYA EMPORIUM is my go-to for everything.', name: 'Sophia L.' },
-  { quote: 'Beautiful pieces, fast shipping, and amazing customer service. Highly recommend.', name: 'Jessica M.' },
-  { quote: 'I feel so confident in every piece. The fit and finishing are lovely.', name: 'Ava T.' },
+  { quote: 'Fabric aur finishing bohat achi hai. Abaya bilkul pictures jaisi nikli aur fit bhi perfect tha.', name: 'Ayesha Khan' },
+  { quote: 'Delivery Lahore mein bohat jaldi mili aur packaging bhi excellent thi. Highly recommended!', name: 'Hira Malik' },
+  { quote: 'Har piece elegant aur comfortable hai. Customer service ka response bhi bohat achha tha.', name: 'Fatima Noor' },
 ];
 
 export default function ShopPage() {
   const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const { categoryId } = useParams();
 
-  const category = searchParams.get('category') || 'all';
+  const category = categoryId || searchParams.get('category') || 'all';
   const subcategory = searchParams.get('subcategory') || 'all';
   const query = searchParams.get('q') || '';
   const sort = searchParams.get('sort') || 'featured';
+  const isHome = location.pathname === '/' && category === 'all' && !query;
+  const isSearchPage = location.pathname === '/search' || Boolean(query);
 
   useEffect(() => {
-    if (!searchParams.has('category') && !searchParams.has('subcategory')) return;
+    if (isHome) return;
 
     const frame = window.requestAnimationFrame(() => {
       document.getElementById('catalog')?.scrollIntoView({
@@ -47,15 +51,17 @@ export default function ShopPage() {
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [searchParams]);
+  }, [location.pathname, location.search, isHome]);
 
-  const startingPrice = useMemo(
-    () => {
-      const prices = PRODUCTS.map((product) => priceSummary(product).min).filter(Number.isFinite);
-      return prices.length ? Math.min(...prices) : 0;
-    },
-    [PRODUCTS]
-  );
+  const newArrivalIds = [
+    'daily-wear-abaya-01',
+    'daily-wear-abaya-02',
+    'daily-wear-abaya-03',
+    'daily-wear-abaya-04',
+  ];
+  const newArrivals = newArrivalIds
+    .map((id) => PRODUCTS.find((product) => product.id === id))
+    .filter(Boolean);
 
   const activeCategory = category === 'all' ? null : getCategory(category);
   const visibleProducts = useMemo(() => {
@@ -69,11 +75,20 @@ export default function ShopPage() {
       if (sort === 'price-desc') return priceSummary(b).min - priceSummary(a).min;
       return 0;
     });
-  }, [PRODUCTS, category, subcategory, query, sort]);
+  }, [category, subcategory, query, sort]);
 
   return (
     <main>
+      {isHome && (
+        <>
       <section className="hero-editorial">
+        <svg className="hero-clip-defs" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="hero-photo-wave" clipPathUnits="objectBoundingBox">
+              <path d="M .18 0 C .17 .11 .1 .2 .09 .31 C .08 .42 .08 .51 .12 .6 C .17 .69 .26 .73 .29 .82 C .32 .91 .25 .97 .25 1 L 1 1 L 1 0 Z" />
+            </clipPath>
+          </defs>
+        </svg>
         <div
           className="hero-photo-layer"
           style={{ backgroundImage: `url(${HERO_MODEL_IMAGE})` }}
@@ -83,9 +98,6 @@ export default function ShopPage() {
 
         <div className="container hero-editorial-inner">
           <div className="hero-copy">
-            <span className="hero-tag">
-              Starting from PKR {startingPrice.toLocaleString()}
-            </span>
             <h1>
               Timeless Modesty.
               <br />
@@ -126,23 +138,28 @@ export default function ShopPage() {
         ))}
       </section>
 
-      <section className="container storefront-section new-arrivals-section">
+      <section className="container new-arrivals-section" aria-labelledby="new-arrivals-heading">
         <div className="section-intro">
           <span className="section-kicker">JUST LANDED</span>
-          <h2>New Arrivals</h2>
+          <h2 id="new-arrivals-heading">New Arrivals</h2>
           <p>Fresh styles just in. Be the first to shop our latest drops.</p>
-          <Link className="text-button" to={categoryPath('abayas')}>SHOP ALL <ArrowRight size={15} /></Link>
+          <Link className="text-button" to={categoryPath('abayas')}>
+            SHOP ALL <ArrowRight size={14} />
+          </Link>
         </div>
         <div className="arrival-grid">
-          {PRODUCTS.slice(0, 4).map((product) => (
-            <div className="arrival-card" key={product.id}>
+          {newArrivals.map((product) => (
+            <article className="arrival-card" key={product.id}>
               <Link to={`/product/${product.slug}`} className="arrival-image">
                 <img src={product.images[0]} alt={product.title} loading="lazy" />
-                <span className="arrival-heart" aria-hidden="true"><Heart size={15} /></span>
               </Link>
-              <Link to={`/product/${product.slug}`} className="arrival-name">{product.title}</Link>
-              <span className="arrival-price">PKR {priceSummary(product).min.toLocaleString()}</span>
-            </div>
+              <Link to={`/product/${product.slug}`} className="arrival-name">
+                {product.title}
+              </Link>
+              <span className="arrival-price">
+                PKR {priceSummary(product).min.toLocaleString()}
+              </span>
+            </article>
           ))}
         </div>
       </section>
@@ -219,9 +236,15 @@ export default function ShopPage() {
           <button type="submit">SUBSCRIBE</button>
         </form>
       </section>
+        </>
+      )}
 
-      {(activeCategory || subcategory !== 'all' || query) && (
+      {!isHome && (
         <section id="catalog" className="container">
+          <div className="listing-heading">
+            <span className="section-kicker">{isSearchPage ? 'SEARCH' : 'COLLECTION'}</span>
+            <h1>{activeCategory?.name || (isSearchPage ? 'Search Results' : 'All Products')}</h1>
+          </div>
           {activeCategory && (
             <div className="subcat-row" aria-label={`${activeCategory.name} subcategories`}>
               <Link

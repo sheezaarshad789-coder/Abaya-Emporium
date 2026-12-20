@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, Menu, Search, ShoppingBag, UserRound, X } from 'lucide-react';
+import { ChevronDown, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { CATEGORIES, categoryPath } from '../data/catalog';
 import { useCart } from '../context/useCart';
 
@@ -10,10 +10,12 @@ export default function Navbar() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openCategory, setOpenCategory] = useState(null);
-  const [searchText, setSearchText] = useState('');
 
   const params = new URLSearchParams(location.search);
-  const activeCategory = params.get('category');
+  const pathCategory = location.pathname.startsWith('/category/')
+    ? location.pathname.split('/')[2]
+    : null;
+  const activeCategory = pathCategory || params.get('category');
   const activeSubcategory = params.get('subcategory');
 
   useEffect(() => {
@@ -24,18 +26,15 @@ export default function Navbar() {
     return () => window.clearTimeout(resetMenu);
   }, [location.pathname, location.search]);
 
-  useEffect(() => {
-    setSearchText(params.get('q') || '');
-  }, [location.search]);
-
   const submitSearch = (event) => {
     event.preventDefault();
-    const nextParams = new URLSearchParams(location.search);
-    const query = searchText.trim();
+    const nextParams = new URLSearchParams();
+    const formData = new FormData(event.currentTarget);
+    const query = String(formData.get('q') || '').trim();
     if (query) nextParams.set('q', query);
     else nextParams.delete('q');
 
-    navigate(`/${nextParams.toString() ? `?${nextParams}` : ''}`);
+    navigate(`/search${nextParams.toString() ? `?${nextParams}` : ''}`);
     window.setTimeout(() => {
       document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
     }, 100);
@@ -109,15 +108,13 @@ export default function Navbar() {
               <Search size={16} aria-hidden="true" />
               <input
                 type="search"
-                value={searchText}
-                onChange={(event) => setSearchText(event.target.value)}
+                key={location.search}
+                name="q"
+                defaultValue={params.get('q') || ''}
                 placeholder="Search"
                 aria-label="Search products"
               />
             </form>
-            <button type="button" className="icon-action account-action" aria-label="Account">
-              <UserRound size={18} />
-            </button>
             <button
               type="button"
               className="cart-btn"

@@ -146,11 +146,11 @@ export function getSubcategory(categoryId, subcategoryId) {
 }
 
 export function categoryPath(categoryId, subcategoryId) {
-  const params = new URLSearchParams();
-  if (categoryId) params.set('category', categoryId);
-  if (subcategoryId) params.set('subcategory', subcategoryId);
-  const query = params.toString();
-  return query ? `/?${query}` : '/';
+  if (!categoryId) return '/';
+  const query = subcategoryId
+    ? `?${new URLSearchParams({ subcategory: subcategoryId })}`
+    : '';
+  return `/category/${categoryId}${query}`;
 }
 
 export function sizeSystemFor(categoryId, subcategoryId) {

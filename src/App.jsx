@@ -15,7 +15,9 @@ function AppContent() {
       <Navbar />
       <CartDrawer />
       <Routes>
-        <Route path="/" element={<ShopPage key={location.search} />} />
+        <Route path="/" element={<ShopPage key={`${location.pathname}${location.search}`} />} />
+        <Route path="/category/:categoryId" element={<ShopPage key={`${location.pathname}${location.search}`} />} />
+        <Route path="/search" element={<ShopPage key={`${location.pathname}${location.search}`} />} />
         <Route path="/product/:slug" element={<ProductDetailPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/admin" element={<Navigate to="/" replace />} />
