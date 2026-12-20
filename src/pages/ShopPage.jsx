@@ -11,7 +11,7 @@ import {
 } from '../data/catalog';
 import ProductCard from '../components/ProductCard';
 
-const HERO_MODEL_IMAGE = '/images/hero%20image.png';
+const HERO_MODEL_IMAGE = '/images/hero-image.jpg';
 
 const CATEGORY_TILES = [
   { name: 'Abayas', subcategory: 'daily-wear-abayas', image: '/images/black aba 3.jpg' },
