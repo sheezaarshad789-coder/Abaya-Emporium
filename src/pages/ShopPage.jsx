@@ -29,7 +29,7 @@ const TESTIMONIALS = [
 ];
 
 export default function ShopPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   const category = searchParams.get('category') || 'all';
   const subcategory = searchParams.get('subcategory') || 'all';
@@ -71,11 +71,6 @@ export default function ShopPage() {
     });
   }, [PRODUCTS, category, subcategory, query, sort]);
 
-  const subcategoryGroups =
-    activeCategory != null
-      ? [activeCategory]
-      : CATEGORIES;
-
   return (
     <main>
       <section className="hero-editorial">
@@ -100,16 +95,9 @@ export default function ShopPage() {
               Abayas, jilbabs, hijabs, prayer wear, and the small pieces that finish a modest wardrobe.
             </p>
             <div className="hero-actions">
-              <button
-                type="button"
-                className="btn-hero-dark"
-                onClick={() => {
-                  updateParam('category', 'abayas');
-                  document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
+              <Link className="btn-hero-dark" to={categoryPath('abayas')}>
                 SHOP ABAYAS
-              </button>
+              </Link>
               <a href="#catalog" className="btn-hero-ghost">
                 EXPLORE COLLECTIONS <ArrowRight size={16} />
               </a>
@@ -232,47 +220,49 @@ export default function ShopPage() {
         </form>
       </section>
 
-      <section id="catalog" className="container">
-        {activeCategory && (
-          <div className="subcat-row" aria-label={`${activeCategory.name} subcategories`}>
-            <Link
-              to={categoryPath(activeCategory.id)}
-              className={subcategory === 'all' ? 'active' : ''}
-            >
-              All {activeCategory.name}
-            </Link>
-            {activeCategory.subcategories.map((sub) => (
+      {(activeCategory || subcategory !== 'all' || query) && (
+        <section id="catalog" className="container">
+          {activeCategory && (
+            <div className="subcat-row" aria-label={`${activeCategory.name} subcategories`}>
               <Link
-                key={sub.id}
-                to={categoryPath(activeCategory.id, sub.id)}
-                className={subcategory === sub.id ? 'active' : ''}
+                to={categoryPath(activeCategory.id)}
+                className={subcategory === 'all' ? 'active' : ''}
               >
-                {sub.name}
+                All {activeCategory.name}
               </Link>
-            ))}
-          </div>
-        )}
+              {activeCategory.subcategories.map((sub) => (
+                <Link
+                  key={sub.id}
+                  to={categoryPath(activeCategory.id, sub.id)}
+                  className={subcategory === sub.id ? 'active' : ''}
+                >
+                  {sub.name}
+                </Link>
+              ))}
+            </div>
+          )}
 
-        <p className="catalog-count">
-          {visibleProducts.length} {visibleProducts.length === 1 ? 'piece' : 'pieces'}
-          {activeCategory ? ` in ${activeCategory.name}` : ''}
-        </p>
+          <p className="catalog-count">
+            {visibleProducts.length} {visibleProducts.length === 1 ? 'piece' : 'pieces'}
+            {activeCategory ? ` in ${activeCategory.name}` : ''}
+          </p>
 
-        {visibleProducts.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px' }}>
-            <h3 style={{ marginBottom: '8px' }}>No products available</h3>
-            <p style={{ color: 'var(--text-muted)', marginBottom: '18px' }}>
-              The product catalog is currently empty.
-            </p>
-          </div>
-        ) : (
-          <div className="product-grid">
-            {visibleProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        )}
-      </section>
+          {visibleProducts.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '60px 20px' }}>
+              <h3 style={{ marginBottom: '8px' }}>No products available</h3>
+              <p style={{ color: 'var(--text-muted)', marginBottom: '18px' }}>
+                Try another category or search term.
+              </p>
+            </div>
+          ) : (
+            <div className="product-grid">
+              {visibleProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
     </main>
   );
 }
