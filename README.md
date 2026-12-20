@@ -89,4 +89,4 @@ Checkout is a demonstration only. It does not submit orders to a server or proce
 
 ## Deployment
 
-This repository contains the Vite application but does not include a deployment workflow or hosting-provider configuration. Deploy the production output from `dist/` using your chosen static hosting provider, or configure that provider to build the repository with `npm run build`.
+The storefront is deployed on Vercel. `vercel.json` sets a one-day browser cache for `/images/` and allows stale images to be served while the cache refreshes. For other static hosts, deploy the production output from `dist/` after running `npm run build`, and configure an equivalent cache policy for product images.
