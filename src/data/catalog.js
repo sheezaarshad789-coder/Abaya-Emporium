@@ -39,7 +39,7 @@ export const SIZE_SYSTEMS = {
   free: {
     id: 'free',
     label: 'Size',
-    appliesTo: 'Prayer wear, accessories, hijabs, niqabs, khimar, and chadars',
+    appliesTo: 'Prayer wear, accessories, hijabs, niqabs, and khimar',
     options: [{ id: 'free', label: 'Free Size' }],
   },
 };
@@ -73,7 +73,6 @@ export const CATEGORIES = [
     subcategories: [
       { id: 'black-abayas', name: 'Black Abayas', sizeSystem: 'length' },
       { id: 'daily-wear-abayas', name: 'Daily Wear Abayas', sizeSystem: 'length' },
-      { id: 'coloured-abayas', name: 'Coloured Abayas', sizeSystem: 'length' },
       { id: 'occasion-wear-abayas', name: 'Occasion Wear Abayas', sizeSystem: 'length' },
     ],
   },
@@ -114,7 +113,6 @@ export const CATEGORIES = [
       { id: 'one-piece-prayer-abayas', name: '1-Piece Prayer Abayas', sizeSystem: 'free' },
       { id: 'two-piece-prayer-sets', name: '2-Piece Prayer Sets (Khimar + Skirt)', sizeSystem: 'free' },
       { id: 'travel-prayer-sets', name: 'Travel Prayer Sets', sizeSystem: 'free' },
-      { id: 'prayer-chadars', name: 'Prayer Chadars', sizeSystem: 'free' },
     ],
   },
   {

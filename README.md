@@ -16,7 +16,7 @@ Abaya Emporium is a responsive, React-based modest-fashion storefront. It presen
 
 The product catalog is maintained in `src/data/products.js`, with categories and size systems in `src/data/catalog.js`.
 
-- **Abayas:** black, daily wear, coloured, and occasion styles.
+- **Abayas:** black, daily wear, and occasion styles.
 - **Jilbabs & Khimar:** Saudi Jilbabs and Khimar.
 - **Niqabs:** Saudi and simple niqabs.
 - **Hijabs & Stoles:** georgette, lawn/cotton, silk, and jersey.
