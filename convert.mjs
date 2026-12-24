@@ -13,7 +13,7 @@ fs.readdirSync(folder).forEach(file => {
 
     sharp(inputPath)
       .resize({ width: 1000, withoutEnlargement: true })
-      .webp({ quality: 80 })
+      .webp({ quality: 70 })
       .toFile(outputPath)
       .then(() => {
         console.log(`Converted: ${file} -> ${cleanName}`);
