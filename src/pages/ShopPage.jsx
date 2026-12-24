@@ -11,15 +11,15 @@ import {
 } from '../data/catalog';
 import ProductCard from '../components/ProductCard';
 
-const HERO_MODEL_IMAGE = '/images/hero-image.jpg';
+const HERO_MODEL_IMAGE = '/images/hero-image.webp';
 
 const CATEGORY_TILES = [
-  { name: 'Abayas', subcategory: 'daily-wear-abayas', image: '/images/black aba 3.jpg' },
-  { name: 'Jilbabs', subcategory: 'saudi-jilbabs', image: '/images/saudi-jilbab-olive-double-layer.jpg' },
-  { name: 'Niqabs', subcategory: 'saudi-niqabs', image: '/images/saudi-niqab-chestnut.jpg' },
-  { name: 'Hijabs', subcategory: 'georgette', image: '/images/georgette-dusty-pink.jpg' },
-  { name: '1-Piece Prayer Abayas', subcategory: 'one-piece-prayer-abayas', image: '/images/prayer chader 1.jpg' },
-  { name: 'Accessories', subcategory: 'hijab-magnets', image: '/images/hijab-magnets-matte-pastel.jpg' },
+  { name: 'Abayas', subcategory: 'daily-wear-abayas', image: '/images/black-aba-3.webp' },
+  { name: 'Jilbabs', subcategory: 'saudi-jilbabs', image: '/images/saudi-jilbab-olive-double-layer.webp' },
+  { name: 'Niqabs', subcategory: 'saudi-niqabs', image: '/images/saudi-niqab-chestnut.webp' },
+  { name: 'Hijabs', subcategory: 'georgette', image: '/images/georgette-dusty-pink.webp' },
+  { name: '1-Piece Prayer Abayas', subcategory: 'one-piece-prayer-abayas', image: '/images/prayer-chader-1.webp' },
+  { name: 'Accessories', subcategory: 'hijab-magnets', image: '/images/hijab-magnets-matte-pastel.webp' },
 ];
 
 const TESTIMONIALS = [
@@ -169,7 +169,7 @@ export default function ShopPage() {
           className="promo-card promo-large"
           to={categoryPath('abayas', 'occasion-wear-abayas')}
         >
-          <img src="/images/occasion-abaya-sage-embroidered.jpg" alt="Summer occasion edit" loading="lazy" />
+          <img src="/images/occasion-abaya-sage-embroidered.webp" alt="Summer occasion edit" loading="lazy" />
           <div className="promo-copy light">
             <span>NEW SEASON</span>
             <h2>Occasion<br />Elegance</h2>
@@ -181,7 +181,7 @@ export default function ShopPage() {
           className="promo-card"
           to={categoryPath('hijabs-stoles')}
         >
-          <img src="/images/georgette-dusty-pink.jpg" alt="Hijab accessory edit" loading="lazy" />
+          <img src="/images/georgette-dusty-pink.webp" alt="Hijab accessory edit" loading="lazy" />
           <div className="promo-copy">
             <span>THE FINISHING TOUCH</span>
             <h2>Hijab Edit</h2>
@@ -211,12 +211,12 @@ export default function ShopPage() {
         <h2>Follow Us @abayaemporium</h2>
         <div className="social-grid">
           {[
-            '/images/daily wear aba 5.jpg',
-            '/images/occasion-abaya-blush-satin-cape.jpg',
-            '/images/hijab-magnets-matte-pastel.jpg',
-            '/images/daily wear aba 8.jpg',
-            '/images/georgette-dusty-pink.jpg',
-            '/images/occasion-abaya-burgundy-floral.jpg',
+            '/images/daily-wear-aba-5.webp',
+            '/images/occasion-abaya-blush-satin-cape.webp',
+            '/images/hijab-magnets-matte-pastel.webp',
+            '/images/daily-wear-aba-8.webp',
+            '/images/georgette-dusty-pink.webp',
+            '/images/occasion-abaya-burgundy-floral.webp',
           ].map((image, index) => (
             <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" key={image}>
               <img src={image} alt={`Abaya Emporium style ${index + 1}`} loading="lazy" />
